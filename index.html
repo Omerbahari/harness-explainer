@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harness Engineering at Amp — A Proposal</title>
+  <meta name="description" content="How software is being built in 2026, and a low-risk proposal for how Engineering at Amp can lead without stepping on anyone." />
+  <meta property="og:title" content="Harness Engineering at Amp — A Proposal" />
+  <meta property="og:description" content="What it is, who's doing it, and a diplomatic 90-day pilot within Engineering." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf9;
+      --bg2: #ffffff;
+      --bg3: #f4f4f5;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+      --accent2: #3b82f6;
+      --accent-soft: #dbeafe;
+      --text: #18181b;
+      --muted: #52525b;
+      --muted2: #71717a;
+      --success: #16a34a;
+      --warn: #d97706;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 40px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .byline {
+      margin-top: 22px;
+      font-size: 14px;
+      color: var(--muted2);
+    }
+
+    /* SECTIONS */
+    section { padding: 44px 0 8px; }
+    section + section { border-top: 1px solid var(--border); }
+    h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: var(--text);
+    }
+    p { margin-bottom: 14px; color: var(--muted); }
+    p strong, p b { color: var(--text); }
+    ul, ol { margin: 8px 0 18px 22px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); }
+
+    /* CALLOUTS */
+    .callout {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+    .callout.good { border-left-color: var(--success); }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout strong { color: var(--text); }
+
+    /* PROOF GRID */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 22px 0 30px;
+    }
+    .proof {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .proof .who { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+    .proof .what { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .proof a { font-size: 13px; color: var(--accent); text-decoration: none; }
+    .proof a:hover { text-decoration: underline; }
+
+    /* PROPOSAL BOX */
+    .proposal {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin: 22px 0 30px;
+    }
+    .proposal h3 {
+      color: var(--text);
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .proposal p { color: var(--text); }
+
+    /* TWO-COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .col {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .col h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.1px;
+    }
+    .col.yes h4 { color: var(--success); }
+    .col.no h4 { color: var(--warn); }
+    .col ul { margin: 0 0 0 18px; }
+    .col li { font-size: 14.5px; }
+
+    /* FAQ */
+    .faq {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 22px;
+      margin-top: 16px;
+    }
+    details {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 15.5px;
+      padding-right: 24px;
+      position: relative;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      position: absolute;
+      right: 0;
+      top: -2px;
+      font-size: 22px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    details[open] summary::after { content: '−'; }
+    details p {
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 38px 0 60px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      color: var(--muted2);
+      font-size: 13.5px;
+    }
+    footer p { color: var(--muted2); }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="tag">ENGINEERING · INTERNAL PROPOSAL</span>
+    <h1>Harness Engineering at Amp</h1>
+    <p class="subtitle">How software teams at Anthropic, Sourcegraph, Stripe and Block are shipping 60–80% of their code through AI agents — and a low-risk 90-day proposal for Amp Engineering to catch up without stepping on any other department.</p>
+    <p class="byline">From Omer Bahari, CTO — April 2026</p>
+  </div>
+</header>
+
+<section id="what">
+  <div class="container">
+    <h2>What is a "harness"?</h2>
+    <p>A harness is the set of tools and habits that let an AI agent do software-engineering work the way a human does it — read a ticket, explore the codebase, write the code, run the tests, open a pull request. Think of it as the <em>harness a power tool hangs from</em>, not the tool itself. The engineer still steers; the harness carries the weight.</p>
+
+    <p>Three years ago, AI could suggest one line of code. Last year, it could write a whole function if you described it carefully. Today, with a harness — meaning a repo-aware, test-running, multi-step agent like Sourcegraph's <strong>Amp</strong> or Anthropic's <strong>Claude Code</strong> — it can own a whole ticket end-to-end, and the engineer reviews the output.</p>
+
+    <div class="callout good">
+      <p><strong>The industry signal:</strong> Thorsten Ball, the CEO of Sourcegraph's Amp product, publicly reports that <strong>70–80% of the code shipped by his own team is AI-generated via their harness.</strong> This isn't a prediction. It's live production at a $900M-valued company as of January 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="signal">
+  <div class="container">
+    <h2>Who else is doing this?</h2>
+    <p>This is not a fringe experiment. The 2026 engineering-leadership conversation is organised around it. A short tour:</p>
+
+    <div class="proof-grid">
+      <div class="proof">
+        <div class="who">Sourcegraph / Amp</div>
+        <div class="what">70–80% of their own code is agent-authored. Their review agent (<em>amp review</em>) is a required CI gate on every PR.</div>
+        <a href="https://ampcode.com/notes/how-i-use-amp" target="_blank" rel="noopener">ampcode.com — "How I Use Amp"</a>
+      </div>
+      <div class="proof">
+        <div class="who">Anthropic / Claude Code</div>
+        <div class="what">Anthropic's own engineers use Claude Code with "Plan Mode" and "Skills" to ship features. The harness is the product.</div>
+        <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">code.claude.com — best practices</a>
+      </div>
+      <div class="proof">
+        <div class="who">Stripe</div>
+        <div class="what">Publicly discussed at Stripe Sessions 2025 & 2026: agent-assisted engineering is standard workflow. Every engineer uses multiple harnesses daily.</div>
+        <a href="https://stripe.com/sessions" target="_blank" rel="noopener">stripe.com/sessions</a>
+      </div>
+      <div class="proof">
+        <div class="who">Block (Square)</div>
+        <div class="what">Open-sourced their own harness — "Goose" — so that their patterns can spread. Used internally for compliance workflows and infrastructure work.</div>
+        <a href="https://block.github.io/goose/" target="_blank" rel="noopener">block.github.io/goose</a>
+      </div>
+      <div class="proof">
+        <div class="who">Cognition / Devin</div>
+        <div class="what">The most autonomous agent on the market. Solves entire Jira tickets end-to-end without human steering in the middle.</div>
+        <a href="https://cognition.ai/blog" target="_blank" rel="noopener">cognition.ai</a>
+      </div>
+      <div class="proof">
+        <div class="who">Lenny Rachitsky</div>
+        <div class="what">The most-read product newsletter on the internet covered OpenClaw (open-source agent orchestration) in its January 2026 issue — 824 likes. Signal: this has crossed from engineer-niche into product-management awareness.</div>
+        <a href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener">lennysnewsletter.com</a>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>The short version:</strong> if our competitors' engineers are shipping 60–80% of their code through harnesses and ours are not, we're operating at roughly half their leverage. That is not a stable position to hold through 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="amp-today">
+  <div class="container">
+    <h2>Where Amp Engineering stands today</h2>
+    <p>Our engineering team is not starting from zero. Several engineers already use Claude Code, Copilot, or Cursor on their personal laptops, ad hoc. That's the pattern across the industry — individual adoption precedes organisational adoption. The gap we want to close is <strong>from individual to organisational</strong>: shared standards, shared quality gates, shared measurement.</p>
+
+    <p>Our 30-day baseline (April 2026, measured from real GitHub data):</p>
+    <ul>
+      <li><strong>Backend PR review time:</strong> 6 minute median — best-in-class for a 14-engineer team (industry benchmark is under 4 hours).</li>
+      <li><strong>Bug-fix ratio:</strong> 49% of backend PRs in the last 30 days are bug fixes. The healthy industry norm is 20–30%. We are spending roughly half of our engineering output repairing, not building.</li>
+      <li><strong>Tail of stuck PRs:</strong> 11 PRs have been open longer than two weeks. Our worst sits at 75 days.</li>
+    </ul>
+    <p>This is what a harness programme is designed to move: not the median (we're already excellent) but the <strong>bug-fix ratio</strong> and the <strong>tail of stuck work</strong>. A review agent catches the class of bugs that produce the 49%; the harness itself lets an engineer pick up a stuck PR and finish it faster.</p>
+  </div>
+</section>
+
+<section id="proposal">
+  <div class="container">
+    <h2>The proposal, in plain English</h2>
+    <div class="proposal">
+      <h3>Start inside Engineering. Ship results. Then offer — not impose — the playbook to anyone who wants it.</h3>
+      <p>We would like to run a <strong>90-day pilot, contained entirely within the Engineering department</strong>, with one pilot engineer (our AI researcher, who is the natural champion), one repository directory (backend), and two small quality-gate files committed to our own codebase. At the end of 90 days we publish what we learned — not as a mandate, but as an invitation.</p>
+    </div>
+
+    <p>This is intentionally <strong>low-commitment, reversible, and self-contained.</strong> Nothing we're asking for requires any change to how Product, Design, QA, Marketing, or Operations do their work today. The bet is that once we have real numbers — "harness engineering reduced our bug-fix ratio from 49% to X%" — the case makes itself.</p>
+
+    <div class="two-col">
+      <div class="col yes">
+        <h4>What we're proposing</h4>
+        <ul>
+          <li>90-day pilot, 1 engineer, backend directory only.</li>
+          <li>Two markdown quality-gate files in the engineering repo.</li>
+          <li>Measure baseline now (already done).</li>
+          <li>Publish a transparent playbook at the end.</li>
+          <li>Make the playbook <em>available</em> to any team that asks.</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h4>What we're NOT proposing</h4>
+        <ul>
+          <li>No mandatory tool adoption for anyone outside Engineering.</li>
+          <li>No changes to Product, Design, QA, or Ops workflows.</li>
+          <li>No additional headcount request.</li>
+          <li>No vendor lock-in — harness choice stays with each team.</li>
+          <li>No changes to existing code review process during the pilot.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>The three-month exit criteria</h3>
+    <ul>
+      <li><strong>Cycle time:</strong> meaningful reduction on backend feature tickets (target ≥20%).</li>
+      <li><strong>Quality:</strong> bug-fix ratio moves toward 30% industry norm — or we stop.</li>
+      <li><strong>Cost:</strong> transparent monthly token-spend reporting, capped at $400/month during the pilot.</li>
+      <li><strong>Transparency:</strong> a public-inside-Amp playbook and dashboard that any department can read.</li>
+    </ul>
+
+    <div class="callout good">
+      <p><strong>If it works:</strong> we've modernised a piece of Engineering without touching anyone else, and we have a real case study to share at the next all-hands. Any team that wants to follow has a playbook and a human to ask.</p>
+    </div>
+    <div class="callout warn">
+      <p><strong>If it doesn't:</strong> we revert three markdown files in our own repo. No damage done to any other department. We've spent under $1,200 of engineering budget, learned something real, and can say so publicly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="framing">
+  <div class="container">
+    <h2>Why we're raising this in management</h2>
+    <p>Honestly — we don't <em>need</em> sign-off to experiment inside our own codebase. Engineering could ship the two markdown files as an internal housekeeping decision. We're bringing it to management for three reasons, in this order:</p>
+
+    <ol>
+      <li><strong>Visibility.</strong> This is the single biggest shift in how software gets built since continuous integration. Leadership should have the same information we do, before it shows up in quarterly metrics.</li>
+      <li><strong>Invitation.</strong> If other departments want to explore what this could look like for their workflows — marketing content review, ops runbook generation, customer success knowledge-base drafting — we'd rather hear that interest early and plan the pilot to produce artefacts useful beyond engineering.</li>
+      <li><strong>Alignment.</strong> If any leader has a concern about pace, cost, or scope — we'd rather hear it at the pilot stage than after 90 days of sunk effort.</li>
+    </ol>
+
+    <p>The framing we're asking for is: <strong>"Engineering would like to go first. We'll publish what we learn. Nobody else has to do anything."</strong> That is intentionally the lowest-stakes ask we could structure. It is also, based on the industry signal above, the longest we can responsibly wait.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Won't AI-generated code introduce more bugs?</summary>
+        <p>The fear is understandable, but the data is the opposite. The harness includes a <em>review agent</em> that catches anti-patterns (typeless casts, timezone bugs, missing null-handling) <em>before</em> a human looks at the PR. In the Sourcegraph public data, review-agent catch rate is ≥50% — meaning half the PRs it reviews have at least one issue flagged that the human reviewer would have missed. Our 49% bug-fix ratio today is the cost of <em>not</em> having this gate.</p>
+      </details>
+      <details>
+        <summary>What's the monthly cost at full scale?</summary>
+        <p>Per-engineer cost is roughly $120–240/month at heavy use. For our full backend team (5–6 engineers) that's $1,200–2,400/month. For the whole engineering org (20 engineers) that's under $5,000/month — less than half of a single junior engineer's salary. Enterprise volume discounts apply once we're a confirmed customer.</p>
+      </details>
+      <details>
+        <summary>What about our code leaving the company?</summary>
+        <p>Sourcegraph is SOC 2 Type II audited. Their Amp enterprise workspace has read-only repo access by default and automatic secret redaction before any code reaches the model. We will confirm current audit status with their enterprise rep before any pilot engineer runs a production session. This is a solved problem at the vendor level; our discipline is about what we do at the engineer-workstation level (no production credentials in active sessions, which is already our policy).</p>
+      </details>
+      <details>
+        <summary>Does this mean we're replacing engineers?</summary>
+        <p>No. Every public data point says the opposite. Teams that adopt harness engineering use the leverage to build things they didn't have capacity for before — better observability, internal tools, compliance automation, customer-facing features that didn't make the roadmap. We have a long list of such work. The pilot isn't about doing the same work with fewer people; it's about doing more of the work we already know we should do.</p>
+      </details>
+      <details>
+        <summary>Why the AI researcher as the pilot, not a senior backend engineer?</summary>
+        <p>Three reasons. First, they already use AI eval tooling daily — the cognitive transition is smallest. Second, they have less than a year of tenure — no deep identity tied to hand-typing. Third, senior engineers carry the most craftsperson identity; converting them goes better at week 4, after we have a real data point from the pilot, not on day one under pressure. This sequencing is borrowed directly from Sourcegraph's published rollout.</p>
+      </details>
+      <details>
+        <summary>What's the success measurement for management?</summary>
+        <p>Three numbers at 90 days: (1) cycle-time change on backend feature tickets vs. the baseline we just captured, (2) bug-fix ratio change from today's 49%, (3) transparent per-engineer monthly cost. Delivered as a one-page dashboard, available to any department that wants to read it.</p>
+      </details>
+      <details>
+        <summary>Can we revisit the timeline?</summary>
+        <p>Absolutely. 90 days is the minimum useful measurement window — shorter and the numbers are noise. If the right conversation is "let's revisit at the June all-hands with the week-8 snapshot," that works. The request is not for speed of rollout; the request is for permission to start the 90-day clock.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="container">
+    <h2>The ask</h2>
+    <div class="proposal">
+      <h3>One sentence.</h3>
+      <p>Permission for Engineering to start a 90-day harness pilot inside our own codebase, with a commitment to publish the results — good or bad — to every department at the October all-hands.</p>
+    </div>
+    <p>Nothing required from anyone in this room, today. We go back to our desks, ship two markdown files, and start measuring. We report back in 90 days with a playbook that everyone is invited to copy, extend, or ignore.</p>
+    <p>Thank you.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>References and further reading</strong></p>
+    <ul>
+      <li><a href="https://ampcode.com/" target="_blank" rel="noopener">ampcode.com</a> — Sourcegraph Amp product site</li>
+      <li><a href="https://ampcode.com/notes/how-i-use-amp" target="_blank" rel="noopener">"How I Use Amp" — Thorsten Ball</a></li>
+      <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Claude Code best practices — Anthropic</a></li>
+      <li><a href="https://block.github.io/goose/" target="_blank" rel="noopener">Goose — Block's open-source harness</a></li>
+      <li><a href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener">Lenny's Newsletter — OpenClaw coverage</a></li>
+      <li><a href="https://www.anthropic.com/engineering/swe-bench-sonnet" target="_blank" rel="noopener">Anthropic SWE-bench methodology</a></li>
+      <li><a href="https://www.youtube.com/results?search_query=thorsten+ball+amp+harness" target="_blank" rel="noopener">YouTube: Thorsten Ball talks</a></li>
+      <li><a href="https://latent.space/" target="_blank" rel="noopener">Latent Space podcast — harness-engineering episodes</a></li>
+    </ul>
+    <p style="margin-top: 18px;">Internal Amp proposal. Prepared for mgmt meeting, April 2026. Omer Bahari, CTO.</p>
+  </div>
+</footer>
+
+</body>
+</html>
